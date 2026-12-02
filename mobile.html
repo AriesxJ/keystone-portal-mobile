@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B2A4A">
+<meta name="color-scheme" content="light">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Keystone">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B2A4A'/%3E%3Cpath d='M10 8v16M10 16l9-8M10 16l9 8' stroke='%237fe0f5' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<title>Keystone Contractor Portal — Mobile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B2A4A;--navy2:#143B66;--cyan:#0097B8;--cyanl:#E3F5F9;--orange:#E8741C;--orangel:#FDF0E4;--gray:#F1F4F7;--line:#D6DDE5;--ink:#14212F;--mute:#5B6B7B;--green:#1C8A57;--greenl:#E4F4EC;--red:#C0392B;--redl:#FBE9E7;--r:12px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--gray);color:var(--ink);font-size:16px;line-height:1.4;padding-bottom:92px}
+button,select,input,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4,p{margin:0}
+#simbar{background:var(--orangel);color:#8a4310;font-size:12px;font-weight:600;text-align:center;padding:6px 12px;border-bottom:1px solid #f1d3b6}
+#top{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.brand{display:flex;flex-direction:column;line-height:1.1;margin-right:auto}
+.brand b{font-size:18px;letter-spacing:.14em;font-weight:800}
+.brand span{font-size:11px;color:#9fd8e6;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.iconbtn{position:relative;background:transparent;border:0;color:#fff;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.iconbtn:hover{background:rgba(255,255,255,.1)}
+.badge-n{position:absolute;top:5px;right:4px;background:var(--orange);color:#fff;border-radius:10px;font-size:11px;font-weight:700;min-width:18px;height:18px;display:grid;place-items:center;padding:0 4px}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--cyan);display:grid;place-items:center;font-weight:700;font-size:14px}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+#nav button{flex:1;background:none;border:0;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;color:var(--mute);cursor:pointer;position:relative}
+#nav button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--cyan)}
+#nav .badge-n{top:6px;right:calc(50% - 22px)}
+main{padding:16px;max-width:760px;margin:0 auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.card h3{font-size:16px;font-weight:700;margin-bottom:10px}
+.hello h1{font-size:24px;font-weight:800;color:var(--navy)}
+.hello p{color:var(--mute);margin-top:4px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sp{justify-content:space-between}
+.mute{color:var(--mute)}.sm{font-size:13px}.xs{font-size:12px}.b{font-weight:700}
+.btn{min-height:52px;padding:0 20px;border-radius:10px;border:2px solid var(--navy);background:#fff;color:var(--navy);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-size:16px}
+.btn:hover{background:var(--gray)}
+.btn.pri{background:var(--orange);border-color:var(--orange);color:#fff}
+.btn.pri:hover{background:#d2661a}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.navy:hover{background:var(--navy2)}
+.btn.blk{width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.sm2{min-height:44px;padding:0 14px;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.kpi b{display:block;font-size:28px;font-weight:800;color:var(--navy);line-height:1}
+.kpi span{font-size:12px;color:var(--mute);font-weight:600}
+.kpi.hot{background:var(--orangel);border-color:#f1c9a4}.kpi.hot b{color:var(--orange)}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap}
+.p-cyan{background:var(--cyanl);color:#00657c}.p-navy{background:var(--navy);color:#fff}.p-ok{background:var(--greenl);color:var(--green)}.p-warn{background:var(--orangel);color:#a9530c}.p-bad{background:var(--redl);color:var(--red)}.p-gray{background:var(--gray);color:var(--mute)}
+.tag{font-size:10px;font-weight:800;letter-spacing:.06em;background:var(--orangel);color:#a9530c;border-radius:4px;padding:2px 6px;text-transform:uppercase}
+.sel,.inp{width:100%;min-height:50px;border:2px solid var(--line);border-radius:10px;padding:0 12px;background:#fff}
+textarea.inp{padding:10px 12px;min-height:80px}
+.sel:focus,.inp:focus{outline:none;border-color:var(--cyan)}
+.seg{display:flex;background:var(--gray);border-radius:10px;padding:4px;gap:4px}
+.seg button{flex:1;min-height:44px;border:0;background:transparent;border-radius:8px;font-weight:700;font-size:14px;color:var(--mute);cursor:pointer}
+.seg button.on{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.attn{border:2px solid var(--orange);background:#fff}
+.attn h3{color:#a9530c}
+.arow{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.arow:first-of-type{border-top:0}
+.oc{cursor:pointer}
+.oc:hover{border-color:var(--cyan)}
+.oc .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.oc .id{font-weight:800;color:var(--navy)}
+.grid2c{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.lbl{font-size:11px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.val{font-size:17px;font-weight:700}
+.prog{display:flex;gap:3px;margin-top:12px}
+.prog i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.prog i.d{background:var(--cyan)}.prog i.k{background:var(--orange)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.scroll{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.rq{flex:0 0 220px;border:2px solid var(--line);background:#fff;border-radius:var(--r);padding:12px;text-align:left;cursor:pointer;min-height:96px}
+.rq:hover{border-color:var(--cyan)}
+.rq b{display:block;color:var(--navy)}
+.stepper{display:flex;gap:6px;margin-bottom:14px}
+.stepper div{flex:1;text-align:center;padding:10px 4px;font-size:12px;font-weight:700;border-bottom:4px solid var(--line);color:var(--mute)}
+.stepper .on{border-color:var(--cyan);color:var(--navy)}.stepper .ok{border-color:var(--navy);color:var(--navy)}
+.chipbtn{min-height:40px;padding:0 14px;border-radius:20px;border:2px solid var(--line);background:#fff;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
+.chipbtn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.item{display:flex;flex-direction:column;gap:10px}
+.avail{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.av{border:1px solid var(--line);border-radius:8px;padding:6px 4px;text-align:center;font-size:11px;color:var(--mute);font-weight:600}
+.av b{display:block;font-size:15px;color:var(--ink)}
+.av.low b{color:var(--orange)}.av.out b{color:var(--red)}.av.near{border:2px solid var(--cyan);background:var(--cyanl)}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:52px;height:52px;border-radius:10px;border:2px solid var(--navy);background:#fff;font-size:22px;font-weight:700;color:var(--navy);cursor:pointer}
+.qty input{width:84px;height:52px;text-align:center;border:2px solid var(--line);border-radius:10px;font-weight:700;font-size:18px}
+.cartbar{position:sticky;bottom:76px;background:var(--navy);color:#fff;border-radius:var(--r);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;z-index:20}
+.days{display:flex;flex-direction:column;gap:12px}
+.slots{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.slot{min-height:56px;border:2px solid var(--line);border-radius:10px;background:#fff;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px}
+.slot small{font-weight:600;color:var(--green);font-size:11px}
+.slot.on{background:var(--navy);color:#fff;border-color:var(--navy)}.slot.on small{color:#9fd8e6}
+.slot[disabled]{background:var(--gray);color:#9aa7b4;cursor:not-allowed}.slot[disabled] small{color:#9aa7b4}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11px;text-transform:uppercase;color:var(--mute);letter-spacing:.05em;padding:6px 4px;border-bottom:2px solid var(--line)}
+td{padding:9px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+td.r,th.r{text-align:right}
+.truckbar{border-radius:var(--r);padding:16px;margin-bottom:14px}
+.truckbar.yes{background:var(--navy);color:#fff;border:3px solid var(--cyan)}
+.truckbar.no{background:#fff;border:3px dashed var(--line);color:var(--ink)}
+.truckbar .big{font-size:24px;font-weight:800;letter-spacing:.01em;display:flex;align-items:center;gap:10px}
+.truckbar.yes .big{color:#7fe0f5}
+.truckbar .sub{margin-top:6px;font-size:14px}
+.truckbar.yes .sub{color:#d6e6f2}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:flex;gap:14px;position:relative;padding-bottom:18px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:13px;top:28px;bottom:0;width:3px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl li.done::before{background:var(--cyan)}
+.dot{flex:0 0 28px;height:28px;border-radius:50%;border:3px solid var(--line);background:#fff;display:grid;place-items:center;color:#fff;z-index:1}
+.tl .done .dot{background:var(--cyan);border-color:var(--cyan)}
+.tl .cur .dot{border-color:var(--cyan);background:#fff;box-shadow:0 0 0 4px var(--cyanl)}
+.tl .key .dot{width:34px;height:34px;flex-basis:34px;margin:-3px -3px -3px -3px}
+.tl .key.done .dot{background:var(--orange);border-color:var(--orange)}
+.tl .key .t{font-size:17px}
+.tl .t{font-weight:700}
+.tl .when{margin-left:auto;text-align:right;font-size:13px;font-weight:700;white-space:nowrap}
+.tl .pend .t,.tl .pend .when{color:#8fa0b0}
+.delay{border:2px solid var(--orange);background:#fff}
+.delay .hd{display:flex;gap:8px;align-items:center;color:#a9530c;font-weight:800;font-size:17px;margin-bottom:10px}
+.old{text-decoration:line-through;color:var(--mute)}
+.optn{display:block;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:10px;padding:12px;margin-top:8px;cursor:pointer}
+.optn.on{border-color:var(--cyan);background:var(--cyanl)}
+.optn.rec{border-color:var(--navy)}
+.optn b{display:block}
+.map svg{width:100%;height:auto;display:block;border-radius:10px;background:#E9EEF3;touch-action:pan-y}
+.map svg.zoomed{touch-action:none;cursor:grab}
+.maphead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.mapctl{display:flex;gap:6px;margin-top:8px}
+.mapctl button{min-width:48px;min-height:44px;border:2px solid var(--line);border-radius:8px;background:#fff;font-weight:700;cursor:pointer}
+.mapinfo{font-size:13px;margin-top:8px;color:var(--mute)}
+.note{font-size:12px;color:var(--mute);margin-top:8px}
+.list{list-style:none;padding:0;margin:0}
+.list li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:flex-start}
+.list li:first-child{border-top:0}
+.nitem{cursor:pointer}
+.nitem.un{background:var(--cyanl);margin:0 -16px;padding:12px 16px}
+.dotc{width:10px;height:10px;border-radius:50%;background:var(--cyan);margin-top:6px;flex:0 0 10px}
+.dotc.warn{background:var(--orange)}.dotc.ok{background:var(--green)}
+#modal{position:fixed;inset:0;background:rgba(11,42,74,.55);z-index:60;display:none;align-items:flex-end;justify-content:center}
+#modal.open{display:flex}
+.sheet{background:#fff;width:100%;max-width:560px;border-radius:16px 16px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+.sheet h3{font-size:19px;margin-bottom:12px}
+.fld{margin-bottom:12px}.fld label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;z-index:80;font-weight:600;font-size:14px;max-width:90vw;display:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#demo{position:fixed;right:10px;bottom:76px;z-index:50}
+.demotog{opacity:.35;background:var(--navy);color:#fff;border:0;border-radius:20px;font-size:11px;font-weight:700;min-height:32px;padding:0 12px;cursor:pointer;letter-spacing:.05em}
+.demotog:hover,.demotog.on{opacity:1}
+.dpanel{position:fixed;right:10px;left:10px;bottom:116px;max-width:440px;margin-left:auto;background:#fff;border:2px solid var(--navy);border-radius:var(--r);padding:14px;box-shadow:0 8px 28px rgba(0,0,0,.28);max-height:70vh;overflow:auto}
+.dpanel h4{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.dgrid .btn{font-size:13px;min-height:52px;padding:0 8px;text-align:center;line-height:1.2}
+.dgrid .btn.next{border-color:var(--cyan);background:var(--cyanl)}
+.hint{background:var(--cyanl);border-radius:8px;padding:8px 10px;font-size:13px;margin-top:10px;color:#00536a;font-weight:600}
+.sys{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.sys:first-of-type{border-top:0}
+.sysic{flex:0 0 40px;height:40px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+.quote{background:var(--orangel);border-left:5px solid var(--orange);padding:14px;border-radius:0 10px 10px 0;font-style:italic}
+.conf{text-align:center}
+.confic{width:72px;height:72px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;margin:8px auto 12px}
+.big-win{background:var(--navy);color:#fff;border-radius:var(--r);padding:16px;margin:14px 0;text-align:center}
+.big-win b{font-size:26px;display:block}
+.photo svg{width:100%;height:auto;border-radius:10px;display:block}
+.hr{height:1px;background:var(--line);margin:12px 0}
+@media(min-width:99999px){
+ body{padding-bottom:0}
+ #nav{top:auto;left:0;bottom:0;right:auto;width:210px;height:calc(100vh - 116px);top:116px;flex-direction:column;justify-content:flex-start;border-top:0;border-right:1px solid var(--line);padding-top:12px}
+ #nav button{flex:none;flex-direction:row;justify-content:flex-start;padding:0 20px;gap:12px;min-height:56px;font-size:15px}
+ #nav button.on{box-shadow:inset 4px 0 0 var(--cyan);background:var(--gray)}
+ #nav .badge-n{top:16px;right:auto;left:42px}
+ main{margin-left:210px;max-width:none;padding:24px 28px}
+ .wrap{max-width:1100px}
+ .two{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:start}
+ .cartbar{bottom:12px}
+ #demo{bottom:14px}.dpanel{bottom:54px}
+ #toast{bottom:30px}
+ .slots{grid-template-columns:repeat(5,1fr)}
+ .item{flex-direction:row;align-items:center}.item .info{flex:1.2}.item .avail{flex:1.6}
+ #modal{align-items:center}.sheet{border-radius:16px}
+}
+/* ===== Mobile + accessibility layer ===== */
+:root{--orange:#C2570A;--mute:#52606E}
+html{scroll-padding-top:120px}
+body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+button,a.btn,select,.slot,.optn,.chipbtn,.rq,.oc{touch-action:manipulation}
+.skip{position:absolute;left:8px;top:-80px;background:#fff;color:var(--navy);padding:12px 16px;border-radius:8px;font-weight:700;z-index:100;border:3px solid var(--cyan);text-decoration:none}
+.skip:focus{top:8px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid #005F9E;outline-offset:2px}
+#top :focus-visible,.cartbar :focus-visible,.truckbar.yes :focus-visible,.big-win :focus-visible{outline-color:#7fe0f5}
+main:focus{outline:none}
+.btn.pri:hover{background:#A84A07}
+.kpi.hot b{color:#A84A07}
+.chipbtn,.btn.sm2,.seg button,.mapctl button{min-height:48px}
+#simbar{font-size:11px;padding:5px 10px}
+#top{padding:calc(8px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 8px calc(12px + env(safe-area-inset-left))}
+main{max-width:640px;padding:14px 14px 20px;margin:0 auto}
+#nav{padding-bottom:env(safe-area-inset-bottom)}
+#nav button{min-height:68px;font-size:12px}
+.cartbar{bottom:calc(76px + env(safe-area-inset-bottom))}
+#toast{bottom:calc(96px + env(safe-area-inset-bottom))}
+#demo{bottom:calc(76px + env(safe-area-inset-bottom))}
+.demotog{opacity:.6;min-height:44px;min-width:64px}
+.dpanel{left:8px;right:8px;max-width:none;bottom:calc(128px + env(safe-area-inset-bottom));max-height:62vh}
+.dgrid .btn{min-height:56px}
+.qty button{width:56px;height:56px}
+.sheet{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.pill{font-size:13px}.xs{font-size:13px}
+.tl .pend .t,.tl .pend .when{color:var(--mute)}
+.slot[disabled]{color:#6b7a89}
+html.lg main{zoom:1.15}
+html.hc{--mute:#2F3B47;--line:#7C8B9A}
+html.hc .card,html.hc .kpi{border-width:2px;border-color:#4A5866}
+html.hc .pill{border:1px solid currentColor}
+@media(max-width:380px){.truckbar .big{font-size:20px}.hello h1{font-size:21px}.kpi b{font-size:24px}.val{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div id="simbar" role="note">SIMULATED DATA · Capstone prototype — no live Keystone or vendor connections</div>
+<header id="top"></header>
+<nav id="nav" aria-label="Main"></nav>
+<main id="main" tabindex="-1"></main>
+<div id="live" class="vh" aria-live="polite" aria-atomic="true"></div>
+<div id="demo"></div>
+<div id="modal"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* ===================== helpers ===================== */
+const KEY='keystone_portal_v1', MIN=60000, PK='keystone_mobile_prefs';
+let prefs={lg:false,hc:false};try{Object.assign(prefs,JSON.parse(localStorage.getItem(PK)))}catch(e){}
+function applyPrefs(){document.documentElement.classList.toggle('lg',!!prefs.lg);document.documentElement.classList.toggle('hc',!!prefs.hc)}
+function announce(t){const l=document.querySelector('#live');if(l){l.textContent='';setTimeout(()=>{l.textContent=t},60)}}
+const TITLES={home:'Dashboard',order:'New order',confirm:'Order confirmed',track:'Order tracking',alerts:'Alerts',about:'About'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const hr=h=>`${h%12||12} ${h>=12?'PM':'AM'}`;
+const winText=w=>`${hr(w.s)} – ${hr(w.e)}`;
+const fmtTime=t=>new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const hsh=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h};
+const dayName=s=>{const d=parse(s),t=new Date();t.setHours(0,0,0,0);const diff=Math.round((d-t)/864e5);const base=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});return diff===0?'Today':diff===1?'Tomorrow':diff===-1?'Yesterday':base};
+const fmtDT=t=>{const d=new Date(t);return (ymd(d)===ymd(new Date())?'Today':d.toLocaleDateString('en-US',{month:'short',day:'numeric'}))+' · '+fmtTime(t)};
+const winStart=o=>{const d=parse(o.win.date);d.setHours(o.win.s,0,0,0);return d.getTime()};
+const winEnd=o=>{const d=parse(o.win.date);d.setHours(o.win.e,0,0,0);return d.getTime()};
+const ICON={home:'M3 11l9-8 9 8M5 10v10h14V10',plus:'M12 5v14M5 12h14',truck:'M2 6h11v9H2zM13 9h4l3 3v3h-7M6 18.5a1.5 1.5 0 1 0 .01 0M17 18.5a1.5 1.5 0 1 0 .01 0',bell:'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',info:'M12 8v.01M12 11v6M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0',check:'M5 12l5 5 9-10',phone:'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2',warn:'M12 4l9 16H3zM12 10v5M12 17.5v.01',clock:'M12 7v5l3 2M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0',box:'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10'};
+const icon=(n,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
+
+/* ===================== simulated master data ===================== */
+const LOCS={TRY:{n:'Troy, TX',s:'Troy'},HOU:{n:'Houston, TX',s:'Houston'},BMT:{n:'Beaumont, TX',s:'Beaumont'},SHV:{n:'Shreveport, LA',s:'Shreveport'}};
+const LOC_IDS=['TRY','HOU','BMT','SHV'];
+const ROADS={TRY:'I-35 northbound near Temple',HOU:'I-45 north near Conroe',BMT:'I-10 eastbound near Vidor',SHV:'I-20 westbound near Haughton'};
+const TRUCKS={TRY:'T-108',HOU:'T-214',BMT:'T-317',SHV:'T-422'};
+const SITES=[
+['Oak Ridge Estates – Lot 14','Conroe, TX','2214 Timber Crest Dr','HOU',42],
+['Pine Hollow – Lot 9','Tomball, TX','18 Pine Hollow Ln','HOU',31],
+['Lakeline Commons Ph. 2','Cypress, TX','9410 Lakeline Blvd','HOU',27],
+['Magnolia Trails – Lot 22','Magnolia, TX','701 Magnolia Trl','HOU',45],
+['Cedar Bend Townhomes','Katy, TX','5520 Cedar Bend Rd','HOU',29],
+['Brazos Landing – Lot 7','Waco, TX','330 Brazos Landing','TRY',38],
+['Heritage Park Ph. 1','Temple, TX','1180 Heritage Pkwy','TRY',22],
+['Willow Creek – Lot 31','Belton, TX','62 Willow Creek Ct','TRY',26],
+['Riverbend Villas','Killeen, TX','4401 Riverbend Dr','TRY',33],
+['Sunset Ridge – Lot 5','Round Rock, TX','880 Sunset Ridge','TRY',61],
+['Bayou Pointe – Lot 12','Beaumont, TX','1902 Bayou Pointe','BMT',14],
+['Gulf Meadows Ph. 3','Port Arthur, TX','77 Gulf Meadows Way','BMT',24],
+['Cypress Landing – Lot 18','Orange, TX','215 Cypress Landing','BMT',36],
+['Lake Charles Crossing','Lake Charles, LA','3300 Crossing Pkwy','BMT',67],
+['Red River Commons','Bossier City, LA','450 Red River Pkwy','SHV',11],
+['Caddo Pointe – Lot 3','Shreveport, LA','1215 Caddo Pointe','SHV',9],
+['Longview Heights – Lot 11','Longview, TX','640 Heights Blvd','SHV',58],
+['Minden Meadows','Minden, LA','28 Meadow Run','SHV',33],
+['Fairview Station – Lot 8','Marshall, TX','212 Fairview Ave','SHV',41],
+['Natchitoches Row','Natchitoches, LA','17 Row St','SHV',72]
+].map((a,i)=>({id:'s'+(i+1),name:a[0],city:a[1],addr:a[2],loc:a[3],mi:a[4],x:300+((i*83)%260),y:40+((i*61)%250),gps:`${(29.2+(i*0.37)%2.5).toFixed(4)}° N, ${(93.9+(i*0.53)%3).toFixed(4)}° W`}));
+const CAT=[
+['KS-LUM-248','2×4×8 SPF stud','Lumber','each',3.89,10,[420,880,310,260]],
+['KS-LUM-2616','2×6×16 SYP #2','Lumber','each',14.20,5,[140,260,90,75]],
+['KS-LUM-21012','2×10×12 SYP #2 joist','Lumber','each',19.75,5,[60,120,0,28]],
+['KS-LVL-20','LVL 1¾×11¼×20 beam','Lumber','each',96.40,1,[14,0,6,9]],
+['KS-OSB-716','7/16" OSB sheathing 4×8','Sheathing','sheet',12.60,5,[600,950,410,380]],
+['KS-PLY-58','5/8" CDX plywood 4×8','Sheathing','sheet',29.90,5,[180,240,95,120]],
+['KS-WRAP-9','House wrap 9×100','Sheathing','roll',149,1,[22,38,12,14]],
+['KS-DRY-12','1/2" drywall 4×8','Drywall','sheet',13.45,10,[500,720,300,260]],
+['KS-DRY-58X','5/8" Type X drywall 4×12','Drywall','sheet',21.80,5,[210,340,16,140]],
+['KS-MUD-45','Joint compound 4.5 gal','Drywall','pail',19.95,1,[90,150,60,48]],
+['KS-SHG-ARCH','Architectural shingles','Roofing','bundle',38.50,3,[320,610,240,190]],
+['KS-UND-SYN','Synthetic underlayment','Roofing','roll',84,1,[40,72,22,18]],
+['KS-CEM-94','Portland cement 94 lb','Concrete','bag',14.75,5,[200,330,150,120]],
+['KS-REB-4','#4 rebar 20 ft','Concrete','each',9.40,10,[260,500,180,210]],
+['KS-INS-R13','R-13 batt insulation','Insulation','roll',58,1,[48,95,30,36]],
+['KS-NAIL-16D','16d framing nails 50 lb','Fasteners','box',89,1,[36,60,24,20]],
+['KS-SID-FC','Fiber-cement lap siding','Exterior','piece',17.60,10,[300,520,210,180]]
+].map(a=>({sku:a[0],name:a[1],cat:a[2],unit:a[3],price:a[4],step:a[5],stock:Object.fromEntries(LOC_IDS.map((l,i)=>[l,a[6][i]]))}));
+const CATS=['All',...new Set(CAT.map(c=>c.cat))];
+const TEMPLATES=[
+{name:'Framing package',siteId:'s1',lines:{'KS-LUM-248':200,'KS-LUM-2616':40,'KS-OSB-716':60}},
+{name:'Drywall & finish',siteId:'s9',lines:{'KS-DRY-12':80,'KS-MUD-45':6}},
+{name:'Roof dry-in',siteId:'s5',lines:{'KS-SHG-ARCH':60,'KS-UND-SYN':6}},
+{name:'Slab prep',siteId:'s16',lines:{'KS-CEM-94':50,'KS-REB-4':60}}
+];
+const STEPS=[
+{k:'Order confirmed',src:'Salesforce'},
+{k:'Warehouse picking',src:'Fishbowl'},
+{k:'Scan verified',src:'Fishbowl scan'},
+{k:'Loaded onto truck',src:'Fishbowl + Samsara',key:true},
+{k:'Out for delivery',src:'Samsara'},
+{k:'Delivered',src:'Samsara Driver App'}];
+const REP={name:'Marcus Reed',phone:'(936) 555-0142',title:'Your Keystone account rep'};
+const CREWS=['Framing crew B','Roofing crew A','Drywall crew C','Concrete crew D'];
+const item=sku=>CAT.find(c=>c.sku===sku);
+const siteOf=id=>SITES.find(s=>s.id===id);
+
+/* ===================== state ===================== */
+let state, mapV={x:0,y:0,w:600,h:360};
+function mk(id,siteId,lines,loc,win,stage,steps,extra){
+ const o={id,siteId,lines:Object.entries(lines).map(([sku,qty])=>({sku,qty})),loc,win,stage,steps,eta:null,progress:0,truck:TRUCKS[loc],driver:'Luis Ortega',delay:null,crew:{name:CREWS[hsh(id)%4],size:6,plan:null},pod:null,reports:[],inv:'INV-'+id.slice(3),transfer:false};
+ Object.assign(o,extra||{});o.created=steps[0];o.updated=steps.filter(Boolean).slice(-1)[0];return o;
+}
+function seed(){
+ const n=Date.now(),t=new Date(),ago=m=>n-m*MIN;
+ const day=o=>ymd(new Date(t.getFullYear(),t.getMonth(),t.getDate()+o));
+ const at=(o,h,m)=>new Date(t.getFullYear(),t.getMonth(),t.getDate()+o,h,m).getTime();
+ const orders=[
+ mk('KS-48190','s3',{'KS-LUM-248':120,'KS-OSB-716':40,'KS-NAIL-16D':2},'HOU',{date:day(0),s:12,e:14},4,[ago(1700),ago(310),ago(285),ago(250),ago(130),null],{eta:at(0,13,5),progress:52}),
+ mk('KS-48196','s9',{'KS-DRY-12':80,'KS-MUD-45':6},'TRY',{date:day(1),s:9,e:11},1,[ago(900),ago(40),null,null,null,null],{eta:at(1,10,0)}),
+ mk('KS-48162','s5',{'KS-DRY-58X':60,'KS-INS-R13':12},'HOU',{date:day(-1),s:9,e:11},5,[at(-3,14,20),at(-1,5,40),at(-1,6,10),at(-1,6,50),at(-1,8,30),at(-1,10,24)],{eta:at(-1,10,20),progress:100,pod:{at:at(-1,10,24),by:'M. Tran (site super)'}}),
+ mk('KS-48141','s1',{'KS-SHG-ARCH':96,'KS-UND-SYN':8},'HOU',{date:day(-2),s:7,e:9},5,[at(-4,11,5),at(-2,4,30),at(-2,5,0),at(-2,5,40),at(-2,6,30),at(-2,8,12)],{eta:at(-2,8,10),progress:100,pod:{at:at(-2,8,12),by:'D. Alvarez (foreman)'},reports:[{id:'CLM-2207',sku:'KS-SHG-ARCH',type:'Damaged',qty:3,note:'Bundles crushed on pallet corner.',at:at(-2,13,10),status:'open'}]})
+ ];
+ return {v:1,view:'home',trackId:null,trackTab:'live',focusId:null,orders,
+ notifs:[{id:1,orderId:'KS-48190',type:'ok',title:'KS-48190 is out for delivery',body:'ETA '+fmtTime(at(0,13,5))+' · inside your 12 PM – 2 PM window',at:ago(130),read:false},
+         {id:2,orderId:'KS-48141',type:'warn',title:'Damage report received',body:'Claim CLM-2207 opened for 3 shingle bundles. Choose replacement or credit.',at:at(-2,13,10),read:false}],
+ log:[{sys:'Celigo',text:'Nightly SKU master sync — 4 sites, 17 SKUs aligned',at:ago(600)},{sys:'Fishbowl',text:'Cycle count posted: Houston DC',at:ago(420)},{sys:'QuickBooks',text:'INV-48162 issued · Net 30',at:at(-1,10,30)}],
+ seq:48200,nseq:10,cseq:2208,used:{},stats:{kept:47,total:50},filter:{site:'all',tab:'active'},
+ draft:{cart:{},siteId:null,win:null,step:1,q:'',cat:'All'},lastConfirm:null,demoOpen:false};
+}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)return s}catch(e){}return seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+const orderBy=id=>state.orders.find(o=>o.id===id);
+const focus=()=>orderBy(state.focusId);
+function notify(o,type,title,body,at){state.notifs.unshift({id:state.nseq++,orderId:o.id,type,title,body,at:at||Date.now(),read:false});announce('New alert. '+title+'. '+body)}
+function logEv(sys,text,at){state.log.unshift({sys,text,at:at||Date.now()});state.log=state.log.slice(0,25)}
+
+/* ===================== business logic ===================== */
+const stockAt=(it,loc)=>Math.max(0,it.stock[loc]-(state.used[it.sku+loc]||0));
+const netStock=it=>LOC_IDS.reduce((a,l)=>a+stockAt(it,l),0);
+const cartLines=()=>Object.entries(state.draft.cart).filter(([k,v])=>v>0).map(([sku,qty])=>({sku,qty}));
+const totals=lines=>{const sub=lines.reduce((a,l)=>a+item(l.sku).price*l.qty,0);return{sub,tax:sub*.0825,total:sub*1.0825}};
+const needsTransfer=(lines,loc)=>lines.some(l=>l.qty>stockAt(item(l.sku),loc));
+function allocate(lines,loc){
+ lines.forEach(l=>{const it=item(l.sku);let need=l.qty;
+  const order=[loc,...LOC_IDS.filter(x=>x!==loc).sort((a,b)=>stockAt(it,b)-stockAt(it,a))];
+  for(const lc of order){if(need<=0)break;const take=Math.min(need,stockAt(it,lc));if(take>0){state.used[it.sku+lc]=(state.used[it.sku+lc]||0)+take;need-=take}}
+ });
+}
+function offeredDays(transfer){const out=[];const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+(transfer?2:1)-1);while(out.length<5){d.setDate(d.getDate()+1);if(d.getDay()!==0&&d.getDay()!==6)out.push(ymd(d))}return out}
+const SLOTS=[[7,9],[9,11],[11,13],[13,15],[15,17]];
+const slotFull=(date,s,loc)=>hsh(date+s+loc)%5===0;
+function validateWin(){const d=state.draft;if(!d.win||!d.siteId){d.win=null;return}const st=siteOf(d.siteId);const days=offeredDays(needsTransfer(cartLines(),st.loc));if(!days.includes(d.win.date)||slotFull(d.win.date,d.win.s,st.loc))d.win=null}
+function statusOf(o){
+ if(o.stage===5)return o.reports.some(r=>r.status==='open')?['Delivered · issue open','bad']:['Delivered','ok'];
+ if(o.delay)return [`Delayed +${o.delay.min} min`,'warn'];
+ return [['Order confirmed','Picking','Scan verified','Loaded on truck','Out for delivery'][o.stage],o.stage>=3?'navy':'cyan'];
+}
+function attn(o){const a=[];
+ if(o.delay&&!o.delay.ack&&o.stage<5)a.push({t:`Delay: new ETA ${fmtTime(o.eta)} (+${o.delay.min} min). Acknowledge and adjust your crew.`,cta:'Review delay'});
+ if(o.reports.some(r=>r.status==='open'))a.push({t:'Reported issue needs a decision: replacement or credit.',cta:'Resolve'});
+ return a}
+function stepTs(o,i){const W=winStart(o);return [0,W-150*MIN,W-125*MIN,W-95*MIN,W-45*MIN,o.eta+(hsh(o.id)%6)*MIN][i]}
+function setStep(o,i){
+ o.steps[i]=stepTs(o,i);o.stage=i;o.updated=o.steps[i];const s=siteOf(o.siteId);
+ if(i===1){logEv('Fishbowl',`Pick ticket released for ${o.id} at ${LOCS[o.loc].s} DC`,o.steps[i])}
+ if(i===2){notify(o,'info',`${o.id}: scan verified`,'Every line scanned against the pick list. Loading next.',o.steps[i]);logEv('Fishbowl',`${o.id} — ${o.lines.length}/${o.lines.length} lines scan-verified`,o.steps[i])}
+ if(i===3){notify(o,'ok',`${o.id} is ON THE TRUCK`,`Loaded on truck ${o.truck} at ${fmtTime(o.steps[i])}. Scan-verified ${o.lines.length}/${o.lines.length} lines.`,o.steps[i]);logEv('Samsara',`${o.id} assigned to ${o.truck}; stop added to route`,o.steps[i])}
+ if(i===4){const W=winStart(o),E=winEnd(o);o.eta=Math.min(Math.max(o.steps[4]+Math.round(s.mi*1.2+8)*MIN,W+40*MIN),E-45*MIN);o.progress=3;
+  notify(o,'ok',`${o.id} is out for delivery`,`Live ETA ${fmtTime(o.eta)} · inside your ${winText(o.win)} window.`,o.steps[i]);logEv('Samsara',`${o.id} dispatched · ETA ${fmtTime(o.eta)}`,o.steps[i])}
+ if(i===5){o.progress=100;o.pod={at:o.steps[5],by:'Site contact on duty'};state.stats.total++;if(o.steps[5]<=winEnd(o))state.stats.kept++;
+  notify(o,'ok',`${o.id} delivered`,'Proof of delivery is ready: photo, GPS, timestamp and scan-verified quantities.',o.steps[i]);logEv('Samsara',`POD captured for ${o.id} (photo + GPS)`,o.steps[i]);logEv('QuickBooks',`${o.inv} issued · Net 30`,o.steps[i]);
+  state.trackTab='pod'}
+}
+function doDelay(o){
+ const E=winEnd(o),prev=o.eta,neu=E+10*MIN,at=o.steps[4]+14*MIN;
+ o.delay={prev,eta:neu,min:Math.round((neu-prev)/MIN),reason:`Multi-vehicle crash on ${ROADS[o.loc]}; two lanes closed. Samsara rerouted truck ${o.truck}, but the detour adds time.`,at,ack:false};
+ o.eta=neu;o.updated=at;
+ notify(o,'warn',`Delay: ${o.id} now ETA ${fmtTime(neu)}`,`Was ${fmtTime(prev)}. +${o.delay.min} min — flagged ${Math.round((prev-at)/MIN)} min before your original ETA.`,at);
+ logEv('Samsara',`Traffic delay detected on ${o.truck}; ETA recalculated`,at);logEv('Celigo',`Delay pushed to Salesforce portal for ${o.id}`,at+MIN);
+}
+
+/* ===================== chrome ===================== */
+function renderChrome(){
+ const un=state.notifs.filter(n=>!n.read).length;
+ $('#top').innerHTML=`<div class="brand"><b>KEYSTONE</b><span>Contractor Portal</span></div>
+ <button class="iconbtn" data-a="pref" data-k="lg" aria-pressed="${!!prefs.lg}" aria-label="Larger text" style="font-weight:800;font-size:17px">Aa</button>
+ <button class="iconbtn" data-a="nav" data-v="alerts" aria-label="Alerts${un?', '+un+' unread':''}">${icon('bell')}${un?`<span class="badge-n" aria-hidden="true">${un}</span>`:''}</button><div class="avatar" role="img" aria-label="Signed in as Jordan Ellis">JE</div>`;
+ const items=[['home','Home','home'],['order','New order','plus'],['track','Tracking','truck'],['alerts','Alerts','bell'],['about','About','info']];
+ $('#nav').innerHTML=items.map(([v,l,ic])=>`<button class="${state.view===v?'on':''}" data-a="nav" data-v="${v}" ${state.view===v?'aria-current="page"':''}>${icon(ic)}<span>${l}</span>${v==='alerts'&&un?`<span class="badge-n" aria-hidden="true">${un}</span><span class="vh">, ${un} unread</span>`:''}</button>`).join('');
+ renderDemo();
+}
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3000)}
+let lastFocus=null;
+const BG=['#main','#nav','#top','#demo','#simbar'];
+function openModal(h){const m=$('#modal');lastFocus=document.activeElement;m.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mtitle" tabindex="-1">${h}</div>`;const t=m.querySelector('h3');if(t)t.id='mtitle';m.classList.add('open');BG.forEach(s=>{const e=$(s);if(e)e.inert=true});document.body.style.overflow='hidden';const f=m.querySelector('a,button,select,input,textarea');(f||m.firstChild).focus()}
+function closeModal(){$('#modal').classList.remove('open');$('#modal').innerHTML='';BG.forEach(s=>{const e=$(s);if(e)e.inert=false});document.body.style.overflow='';if(lastFocus&&document.contains(lastFocus))lastFocus.focus();else{const m=$('#main');m.focus({preventScroll:true})}lastFocus=null}
+
+/* ===================== views ===================== */
+function badge(o){const[t,c]=statusOf(o);return `<span class="pill p-${c}">${t}</span>`}
+function progBar(o){return `<div class="prog">${STEPS.map((s,i)=>`<i class="${i<=o.stage?(s.key?'k':'d'):''}"></i>`).join('')}</div>`}
+function orderCard(o){
+ const s=siteOf(o.siteId),done=o.stage===5;
+ return `<article class="card oc" data-a="open" data-id="${o.id}" tabindex="0" role="link" aria-label="${o.id}, ${esc(s.name)}, ${statusOf(o)[0]}, window ${dayName(o.win.date)} ${winText(o.win)}">
+ <div class="top"><div><div class="id">${o.id}</div><div class="b">${esc(s.name)}</div><div class="xs mute">${esc(s.city)}</div></div>${badge(o)}</div>
+ <div class="grid2c"><div><div class="lbl">Confirmed window</div><div class="val">${winText(o.win)}</div><div class="xs mute">${dayName(o.win.date)}</div></div>
+ <div><div class="lbl">${done?'Delivered':'Live ETA'}</div><div class="val" style="color:${o.delay?'var(--orange)':'var(--ink)'}">${done?fmtTime(o.steps[5]):o.stage>=4||o.delay?fmtTime(o.eta):'Pending dispatch'}</div><div class="xs mute">${o.delay?'was '+fmtTime(o.delay.prev):done?dayName(ymd(new Date(o.steps[5]))):o.stage>=4?'on time':'planned '+fmtTime(o.eta)}</div></div></div>
+ ${progBar(o)}
+ <div class="chips">${o.stage>=3&&o.stage<5?'<span class="pill p-navy">✔ On the truck</span>':''}${o.crew.plan?`<span class="pill p-cyan">Crew plan set</span>`:''}${attn(o).length?'<span class="pill p-warn">Needs you</span>':''}</div></article>`;
+}
+function viewHome(){
+ const f=state.filter,today=ymd(new Date()),h=new Date().getHours();
+ const active=state.orders.filter(o=>o.stage<5),arr=active.filter(o=>o.win.date===today),at=state.orders.filter(o=>attn(o).length);
+ let list=state.orders.filter(o=>(f.site==='all'||o.siteId===f.site)&&(f.tab==='all'||(f.tab==='active'?o.stage<5:o.stage===5)));
+ list.sort((a,b)=>(attn(b).length-attn(a).length)||(f.tab==='delivered'?b.updated-a.updated:winStart(a)-winStart(b)));
+ const last=state.orders.find(o=>o.created&&state.draft&&o.id.startsWith('KS-')&&o.stage<=5);
+ const tp=[...TEMPLATES.map((t,i)=>({n:t.name,siteId:t.siteId,lines:t.lines})),...state.orders.slice(0,1).map(o=>({n:'Repeat '+o.id,siteId:o.siteId,lines:Object.fromEntries(o.lines.map(l=>[l.sku,l.qty]))}))];
+ const pct=Math.round(state.stats.kept/state.stats.total*100);
+ const left=`
+ ${at.length?`<div class="card attn"><h3>${icon('warn',18)} Needs your attention (${at.length})</h3>${at.map(o=>attn(o).map(a=>`<div class="arow"><div style="flex:1;min-width:200px"><div class="b">${o.id} · ${esc(siteOf(o.siteId).name)}</div><div class="sm">${esc(a.t)}</div></div><button class="btn pri sm2" data-a="open" data-id="${o.id}" data-tab="${a.cta==='Resolve'?'pod':'live'}">${a.cta}</button></div>`).join('')).join('')}</div>`:`<div class="card" style="border-color:var(--green)"><div class="row"><span class="pill p-ok">All clear</span><span class="sm">No delays or open issues. Windows are holding.</span></div></div>`}
+ <div class="card"><div class="fld" style="margin-bottom:10px"><label for="fs">Job site (${SITES.length} saved)</label><select id="fs" class="sel" data-ch="fsite"><option value="all">All ${SITES.length} job sites</option>${SITES.map(s=>`<option value="${s.id}" ${f.site===s.id?'selected':''}>${esc(s.name)} — ${esc(s.city)}</option>`).join('')}</select></div>
+ <div class="seg">${[['active','Active'],['delivered','Delivered'],['all','All']].map(([k,l])=>`<button class="${f.tab===k?'on':''}" data-a="ftab" data-k="${k}" aria-pressed="${f.tab===k}">${l}</button>`).join('')}</div></div>
+ ${list.length?list.map(orderCard).join(''):'<div class="card mute">No orders match this filter. <button class="btn sm2" data-a="ffilter">Show all</button></div>'}`;
+ const right=`<div class="card"><h3>Quick reorder</h3><div class="scroll">${tp.map((t,i)=>`<button class="rq" data-a="reorder" data-i="${i}"><b>${esc(t.n)}</b><span class="xs mute">${esc(siteOf(t.siteId).name)}</span><div class="xs" style="margin-top:6px">${Object.keys(t.lines).length} items · opens ordering</div></button>`).join('')}</div></div>
+ <div class="card"><h3>Are Keystone's windows reliable?</h3><div class="row sp"><div><div class="val" style="font-size:30px;color:var(--navy)">${pct}%</div><div class="xs mute">windows kept, last 30 days (${state.stats.kept} of ${state.stats.total})</div></div><span class="pill p-gray">Simulated</span></div><p class="note">Every window shown here was confirmed at ordering. Network goal: 88% on-time delivery by 2029.</p></div>`;
+ return `<div class="wrap"><div class="hello"><h1>${h<12?'Good morning':h<17?'Good afternoon':'Good evening'}, Jordan</h1><p>${arr.length} ${arr.length===1?'delivery':'deliveries'} today · ${at.length} need${at.length===1?'s':''} your attention</p></div>
+ <div class="kpis"><div class="kpi"><b>${active.length}</b><span>Active orders</span></div><div class="kpi"><b>${arr.length}</b><span>Arriving today</span></div><div class="kpi ${at.length?'hot':''}"><b>${at.length}</b><span>Need attention</span></div></div>
+ <button class="btn pri blk" data-a="nav" data-v="order" style="margin-bottom:14px">${icon('plus')} New order</button>
+ <div class="two"><div>${left}</div><div>${right}</div></div></div>`;
+}
+
+/* ---- ordering ---- */
+function viewOrder(){
+ const d=state.draft,st=d.siteId?siteOf(d.siteId):null,lines=cartLines(),tr=st?needsTransfer(lines,st.loc):false,tot=totals(lines);
+ const head=`<div class="card"><div class="fld" style="margin-bottom:6px"><label for="os">Job site</label><select id="os" class="sel" data-ch="osite"><option value="">Select a saved job site…</option>${SITES.map(s=>`<option value="${s.id}" ${d.siteId===s.id?'selected':''}>${esc(s.name)} — ${esc(s.city)}</option>`).join('')}</select></div>
+ ${st?`<div class="sm mute">${esc(st.addr)}, ${esc(st.city)} · nearest stock: <b>${LOCS[st.loc].n}</b> (${st.mi} mi)</div>`:'<div class="sm mute">Pick the site first so we can show stock at the closest location.</div>'}</div>
+ <div class="stepper">${['1 · Materials','2 · Delivery window','3 · Review'].map((l,i)=>`<div class="${d.step===i+1?'on':d.step>i+1?'ok':''}" ${d.step===i+1?'aria-current="step"':''}>${l}</div>`).join('')}</div>`;
+ let body='';
+ if(d.step===1){
+  body=`<div class="card"><input class="inp" id="q" type="search" enterkeyhint="search" aria-label="Search materials or SKU" placeholder="Search materials or SKU…" value="${esc(d.q)}" data-in="q" autocomplete="off"><div class="scroll" style="margin-top:10px">${CATS.map(c=>`<button class="chipbtn ${d.cat===c?'on':''}" data-a="cat" data-c="${c}" aria-pressed="${d.cat===c}">${c}</button>`).join('')}</div></div><div id="items">${itemsHTML()}</div>
+  <div class="cartbar"><div><b>${lines.length} item${lines.length===1?'':'s'}</b> · ${money(tot.sub)}<div class="xs" style="color:#9fd8e6">${tr?'Needs an inter-site transfer':st?'Ships from '+LOCS[st.loc].n:'Select a job site'}</div></div><button class="btn pri" data-a="next" ${lines.length&&st?'':'disabled'}>Choose window</button></div>`;
+ } else if(d.step===2){
+  const days=offeredDays(tr);
+  body=`<div class="card"><h3>Pick a confirmed delivery window</h3><p class="sm mute">${tr?'One or more items must transfer from another Keystone location, so the earliest window is '+dayName(days[0])+'. ':'All items are in stock at '+LOCS[st.loc].n+'. '}Once you confirm, Keystone commits to this window — and warns you early if that changes.</p></div>
+  <div class="days">${days.map(dt=>`<div class="card" style="margin:0"><div class="b">${dayName(dt)}</div><div class="slots">${SLOTS.map(([s,e])=>{const full=slotFull(dt,s,st.loc),on=d.win&&d.win.date===dt&&d.win.s===s;return `<button class="slot ${on?'on':''}" ${full?'disabled':''} aria-pressed="${!!on}" aria-label="${dayName(dt)}, ${winText({s,e})}, ${full?'full':'available'}" data-a="win" data-d="${dt}" data-s="${s}" data-e="${e}">${winText({s,e})}<small>${full?'Full':'Confirmed'}</small></button>`}).join('')}</div></div>`).join('')}</div>
+  <div class="row" style="margin-top:14px"><button class="btn" data-a="back">Back</button><button class="btn pri" style="flex:1" data-a="next" ${d.win?'':'disabled'}>Review order</button></div>`;
+ } else {
+  body=`<div class="card"><h3>Review &amp; confirm</h3>
+  <div class="lbl">Delivering to</div><div class="b">${esc(st.name)}</div><div class="sm mute">${esc(st.addr)}, ${esc(st.city)}</div><div class="hr"></div>
+  <div class="big-win" style="margin:0"><span class="xs" style="color:#9fd8e6;font-weight:700;letter-spacing:.06em">CONFIRMED DELIVERY WINDOW</span><b>${winText(d.win)}</b><span>${dayName(d.win.date)} · ${parse(d.win.date).toLocaleDateString('en-US',{month:'long',day:'numeric'})}</span></div>
+  <div class="sm mute">Ships from <b>${LOCS[st.loc].n}</b>${tr?' with inter-site transfer (Fishbowl)':''} · truck ${TRUCKS[st.loc]}</div><div class="hr"></div>
+  <table><thead><tr><th>Item</th><th class="r">Qty</th><th class="r">Amount</th></tr></thead><tbody>${lines.map(l=>{const it=item(l.sku);return `<tr><td>${esc(it.name)}<div class="xs mute">${it.sku}</div></td><td class="r">${l.qty} ${it.unit}</td><td class="r">${money(it.price*l.qty)}</td></tr>`}).join('')}
+  <tr><td colspan="2" class="r mute">Subtotal</td><td class="r">${money(tot.sub)}</td></tr><tr><td colspan="2" class="r mute">Est. tax (8.25%)</td><td class="r">${money(tot.tax)}</td></tr><tr><td colspan="2" class="r b">Total</td><td class="r b">${money(tot.total)}</td></tr></tbody></table>
+  <p class="note">Invoice will be generated in QuickBooks after delivery (simulated).</p></div>
+  <div class="row"><button class="btn" data-a="back">Back</button><button class="btn pri" style="flex:1" data-a="place">Place order &amp; lock window</button></div>`;
+ }
+ return `<div class="wrap" style="max-width:760px"><div class="hello" style="margin-bottom:12px"><h1>New order</h1></div>${head}${body}</div>`;
+}
+function itemsHTML(){
+ const d=state.draft,st=d.siteId?siteOf(d.siteId):null,q=d.q.trim().toLowerCase();
+ const list=CAT.filter(c=>(d.cat==='All'||c.cat===d.cat)&&(!q||(c.name+c.sku+c.cat).toLowerCase().includes(q)));
+ if(!list.length)return '<div class="card mute">No materials match your search.</div>';
+ return list.map(it=>{const qv=d.cart[it.sku]||0;return `<div class="card item"><div class="info"><div class="b">${esc(it.name)}</div><div class="xs mute">${it.sku} · ${money(it.price)} / ${it.unit}</div>
+ <div class="qty" style="margin-top:10px"><button data-a="qty" data-sku="${it.sku}" data-d="-1" aria-label="Decrease ${esc(it.name)}">−</button><input type="number" min="0" value="${qv}" data-ch="qtyin" data-sku="${it.sku}" aria-label="Quantity of ${esc(it.name)}" inputmode="numeric"><button data-a="qty" data-sku="${it.sku}" data-d="1" aria-label="Increase ${esc(it.name)}">+</button><span class="xs mute">step ${it.step}</span></div></div>
+ <div class="avail">${LOC_IDS.map(l=>{const n=stockAt(it,l);const cls=n===0?'out':n<25?'low':'';return `<div class="av ${cls} ${st&&st.loc===l?'near':''}"><b>${n}</b>${LOCS[l].s}${st&&st.loc===l?'<br>nearest':''}</div>`}).join('')}</div></div>`}).join('');
+}
+
+/* ---- confirmation ---- */
+function viewConfirm(){
+ const o=orderBy(state.lastConfirm);if(!o)return viewHome();const s=siteOf(o.siteId);
+ return `<div class="wrap" style="max-width:640px"><div class="card conf"><div class="confic">${icon('check',38)}</div><h1 style="font-size:24px;color:var(--navy)">Order confirmed</h1><p class="mute">${o.id} · ${esc(s.name)}</p>
+ <div class="big-win"><span class="xs" style="color:#9fd8e6;font-weight:700;letter-spacing:.06em">YOUR CONFIRMED WINDOW</span><b>${winText(o.win)}</b><span>${dayName(o.win.date)}</span></div>
+ <div class="sm" style="text-align:left"><div class="row sp" style="padding:6px 0"><span class="mute">Ships from</span><b>${LOCS[o.loc].n}${o.transfer?' (+ transfer)':''}</b></div><div class="row sp" style="padding:6px 0"><span class="mute">Total</span><b>${money(totals(o.lines).total)}</b></div><div class="row sp" style="padding:6px 0"><span class="mute">Truck</span><b>${o.truck}</b></div></div></div>
+ <div class="card"><h3>What happens next</h3><ul class="list sm"><li><span class="pill p-cyan">1</span><span>Warehouse picks &amp; scan-verifies every line (Fishbowl).</span></li><li><span class="pill p-cyan">2</span><span>You get an alert the moment it is <b>loaded on the truck</b>.</span></li><li><span class="pill p-cyan">3</span><span>Live ETA from the driver app (Samsara). Any delay is flagged to you early.</span></li><li><span class="pill p-cyan">4</span><span>Photo proof of delivery and your invoice (QuickBooks).</span></li></ul><p class="note">The order was added to your dashboard automatically.</p></div>
+ <div class="row"><button class="btn navy" style="flex:1" data-a="open" data-id="${o.id}">Track this order</button><button class="btn" style="flex:1" data-a="nav" data-v="home">Dashboard</button></div></div>`;
+}
+
+/* ---- tracking ---- */
+function mapHTML(o){
+ const s=siteOf(o.siteId),mx=Math.round(60+(s.x-60)*.45);
+ const road=`M60 300 H${mx} V${s.y} H${s.x}`;
+ return `<div class="card map"><div class="maphead"><b>Live route</b><span class="tag">Simulated · Samsara</span></div>
+ <svg id="mapsvg" viewBox="${mapV.x} ${mapV.y} ${mapV.w} ${mapV.h}" class="${mapV.w<600?'zoomed':''}" role="group" aria-label="Delivery route map. Use the depot, job site and truck buttons to read details.">
+ <path d="M0 150 C120 120 200 200 320 170 S520 90 600 130" stroke="#BFD9E6" stroke-width="22" fill="none"/>
+ ${[60,120,180,240,300].map(y=>`<path d="M0 ${y}H600" stroke="#fff" stroke-width="5"/>`).join('')}${[100,200,300,400,500].map(x=>`<path d="M${x} 0V360" stroke="#fff" stroke-width="5"/>`).join('')}
+ <path d="${road}" stroke="#fff" stroke-width="14" fill="none" stroke-linejoin="round"/>
+ <path id="route" d="${road}" stroke="#0097B8" stroke-width="6" fill="none" stroke-linejoin="round"/>
+ <path id="traf" d="${road}" stroke="#E8741C" stroke-width="9" fill="none" stroke-linejoin="round" style="display:none"/>
+ <g id="trafm" style="display:none"><circle r="13" fill="#E8741C"/><text y="5" text-anchor="middle" fill="#fff" font-size="15" font-weight="800">!</text></g>
+ <g data-a="mapinfo" data-w="wh" role="button" tabindex="0" aria-label="Show Keystone depot details" style="cursor:pointer"><rect x="40" y="284" width="40" height="32" rx="5" fill="#0B2A4A"/><text x="60" y="305" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">DC</text><text x="60" y="334" text-anchor="middle" fill="#0B2A4A" font-size="12" font-weight="700">${LOCS[o.loc].s}</text></g>
+ <g data-a="mapinfo" data-w="site" role="button" tabindex="0" aria-label="Show job site details" style="cursor:pointer"><circle cx="${s.x}" cy="${s.y}" r="13" fill="#E8741C"/><circle cx="${s.x}" cy="${s.y}" r="5" fill="#fff"/><text x="${s.x}" y="${s.y+30}" text-anchor="middle" fill="#0B2A4A" font-size="12" font-weight="700">Job site</text></g>
+ <g id="truckm" data-a="mapinfo" data-w="truck" role="button" tabindex="0" aria-label="Show truck status and distance" style="cursor:pointer;display:none"><rect x="-22" y="-14" width="44" height="28" rx="6" fill="#0B2A4A" stroke="#7fe0f5" stroke-width="3"/><text y="5" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">${o.truck}</text></g></svg>
+ <div class="mapctl"><button data-a="zoom" data-z="in" aria-label="Zoom in">+</button><button data-a="zoom" data-z="out" aria-label="Zoom out">−</button><button data-a="zoom" data-z="reset" style="flex:1">Reset view</button></div><div class="mapinfo" id="mapinfo">Tap the truck, depot or job site for details. Use + and − to zoom; drag when zoomed.</div></div>`;
+}
+function updateMap(){
+ const o=orderBy(state.trackId),p=$('#route');if(!o||!p)return;const L=p.getTotalLength(),s=siteOf(o.siteId);
+ const fr=o.stage>=5?1:o.stage===4?o.progress/100:0,pt=p.getPointAtLength(L*fr),t=$('#truckm');
+ t.style.display=o.stage>=3?'block':'none';t.setAttribute('transform',`translate(${pt.x} ${pt.y-(o.stage>=3?20:0)})`);
+ const tf=$('#traf'),tm=$('#trafm');
+ if(o.delay&&o.stage<5){const a=L*.45,b=L*.7;tf.style.display='block';tf.setAttribute('stroke-dasharray',`0 ${a} ${b-a} ${L}`);const m=p.getPointAtLength(L*.575);tm.style.display='block';tm.setAttribute('transform',`translate(${m.x} ${m.y})`)}else{tf.style.display='none';tm.style.display='none'}
+ const mi=(s.mi*(1-fr)).toFixed(1);
+ if(!mapInfoSet.w||mapInfoSet.w==='truck')setInfo(o,'truck',mi);
+}
+let mapInfoSet={};
+function setInfo(o,w,mi,user){const s=siteOf(o.siteId),el=$('#mapinfo');if(!el)return;mapInfoSet.w=w;el.setAttribute('aria-live',user?'polite':'off');
+ if(w==='truck'){el.innerHTML=o.stage<3?`<b>Truck ${o.truck}</b> — not loaded yet. Order is still in the warehouse.`:o.stage===3?`<b>Truck ${o.truck}</b> — loaded and waiting at ${LOCS[o.loc].s} DC.`:o.stage===5?`<b>Truck ${o.truck}</b> — delivered at the job site.`:`<b>Truck ${o.truck}</b> · driver ${o.driver} · ${mi||(s.mi*(1-o.progress/100)).toFixed(1)} mi away · ${o.delay?'slowed by traffic':'38 mph'} · ETA ${fmtTime(o.eta)}`}
+ else if(w==='wh')el.innerHTML=`<b>${LOCS[o.loc].n} DC</b> — ships from here. Stock live via Fishbowl (simulated).`;
+ else el.innerHTML=`<b>${esc(s.name)}</b><br>${esc(s.addr)}, ${esc(s.city)} · ${s.mi} mi from ${LOCS[o.loc].s}`;
+}
+function timeline(o){return `<ol class="tl" aria-label="Delivery progress">${STEPS.map((s,i)=>{const done=i<=o.stage,cur=i===o.stage+1&&o.stage<5;
+ const when=done?fmtDT(o.steps[i]):i===5?`ETA ${fmtTime(o.eta)}`:cur?'In progress':'Pending';
+ return `<li class="${done?'done':cur?'cur':'pend'} ${s.key?'key':''}"><div class="dot">${done?icon('check',16):''}</div><div><div class="t"><span class="vh">${done?'Completed: ':cur?'In progress: ':'Pending: '}</span>${s.k}${s.key?' <span class="pill p-warn" style="margin-left:6px">KEY</span>':''}</div><div class="xs mute">${s.src}${done&&i===3?` · scan-verified ${o.lines.length}/${o.lines.length} lines`:''}</div></div><div class="when">${when}</div></li>`}).join('')}</ol>`}
+function crewCard(o){
+ const d=o.delay,c=o.crew,idle=Math.round(c.size*38*d.min/60),ns=siteOf(o.siteId);
+ const other=state.orders.find(x=>x.stage===5&&x.siteId!==o.siteId),os=other?siteOf(other.siteId).name:'another site';
+ const opts=[['shift',`Shift crew start to ${fmtTime(d.eta+10*MIN)}`,'Recommended — crew arrives when materials do. Avoids all idle time.',true],['redeploy',`Redeploy crew to ${os} until ${fmtTime(d.eta)}`,'Use materials already delivered there; return to this site for the new ETA.',false],['keep',`Keep original start (${fmtTime(d.prev)})`,`Crew waits about ${d.min} min. Estimated idle cost ≈ ${money(idle)}.`,false]];
+ return `<div class="hr"></div><h3 style="margin-bottom:4px">Adjust your crew before it costs you</h3><p class="sm mute">${esc(c.name)} (${c.size} people) planned to start at <b>${fmtTime(d.prev)}</b>. Idle cost if nothing changes: <b style="color:var(--orange)">${money(idle)}</b>.</p>
+ ${opts.map(([k,t,s,r])=>`<button class="optn ${c.plan&&c.plan.opt===k?'on':r&&!c.plan?'rec':''}" data-a="crew" data-k="${k}" data-t="${esc(t)}"><b>${t}${c.plan&&c.plan.opt===k?' ✔':''}</b><span class="sm mute">${s}</span></button>`).join('')}
+ ${c.plan?`<div class="hint" style="margin-top:10px">Crew plan saved: ${esc(c.plan.text)}. Keystone dispatch notified (simulated). <a href="sms:?&body=${encodeURIComponent(`Heads up: ${o.id} delivery to ${ns.name} is now ETA ${fmtTime(d.eta)} (was ${fmtTime(d.prev)}). Plan: ${c.plan.text}.`)}" style="color:#00536a">Text my crew lead</a></div>`:''}`;
+}
+function viewTrack(){
+ const o=orderBy(state.trackId);
+ if(!o)return `<div class="wrap"><div class="card"><h3>No order selected</h3><p class="mute">Choose an order from your dashboard to track it.</p><button class="btn navy" style="margin-top:12px" data-a="nav" data-v="home">Go to dashboard</button></div></div>`;
+ const s=siteOf(o.siteId),tab=state.trackTab;
+ const tabs=`<div class="seg" style="margin-bottom:14px">${[['live','Live tracking'],['pod','Proof of delivery'],['details','Order details']].map(([k,l])=>`<button class="${tab===k?'on':''}" data-a="ttab" data-k="${k}" aria-pressed="${tab===k}">${l}</button>`).join('')}</div>`;
+ const head=`<div class="row sp" style="margin-bottom:10px"><div><div class="lbl">${o.id}</div><h1 style="font-size:21px;color:var(--navy)">${esc(s.name)}</h1><div class="sm mute">${esc(s.addr)}, ${esc(s.city)}</div></div>${badge(o)}</div>`;
+ let body='';
+ if(tab==='live'){
+  const loaded=o.stage>=3,cur=['Order confirmed — waiting for the warehouse','Warehouse picking in progress','Scan verification complete — loading next'][o.stage];
+  const done=o.stage===5,late=o.eta>winEnd(o);
+  body=`<div class="truckbar ${loaded?'yes':'no'}"><div class="big">${loaded?icon('check',30)+'ON THE TRUCK':'NOT ON THE TRUCK YET'}</div><div class="sub">${loaded?`Scan-verified ${o.lines.length}/${o.lines.length} lines · loaded ${fmtDT(o.steps[3])} · truck ${o.truck}${o.stage>=4?' · now out for delivery':''}`:`${cur}. You will get an alert the moment it is loaded.`}</div></div>
+  <div class="card"><div class="grid2c" style="margin:0"><div><div class="lbl">Confirmed window</div><div class="val" style="font-size:22px">${winText(o.win)}</div><div class="xs mute">${dayName(o.win.date)}</div></div>
+  <div><div class="lbl">${done?'Delivered':o.stage>=4?'Live ETA':'Planned ETA'}</div><div class="val" style="font-size:22px;color:${late&&!done?'var(--orange)':done?'var(--green)':'var(--ink)'}">${done?fmtTime(o.steps[5]):fmtTime(o.eta)}</div>
+  <div class="xs" style="color:${late&&!done?'var(--orange)':'var(--green)'};font-weight:700">${done?(o.steps[5]<=winEnd(o)?'Inside window':'Outside window'):late?`Outside window (+${Math.round((o.eta-winEnd(o))/MIN)} min)`:'Inside window'}</div></div></div>
+  <div class="hr"></div><div class="xs mute">Last status update: <b style="color:var(--ink)">${fmtDT(o.updated)}</b> · Source: ${STEPS[o.stage].src}</div></div>
+  ${o.delay?`<div class="card delay"><div class="hd">${icon('warn',22)} Delay alert${o.delay.ack?' <span class="pill p-ok">Acknowledged</span>':''}</div>
+  <div class="grid2c" style="margin:0 0 10px"><div><div class="lbl">Previous ETA</div><div class="val old">${fmtTime(o.delay.prev)}</div></div><div><div class="lbl">Revised ETA</div><div class="val" style="color:var(--orange)">${fmtTime(o.delay.eta)} <span class="xs">(+${o.delay.min} min)</span></div></div></div>
+  <div class="sm"><b>Reason:</b> ${esc(o.delay.reason)}</div><div class="sm mute" style="margin-top:6px">Notified ${fmtDT(o.delay.at)} — <b>${Math.round((o.delay.prev-o.delay.at)/MIN)} min before</b> the original ETA.</div>
+  <div class="row" style="margin-top:12px">${o.delay.ack?'':`<button class="btn pri" style="flex:1" data-a="ack" data-id="${o.id}">Acknowledge new ETA</button>`}<button class="btn" style="flex:1" data-a="contact" data-id="${o.id}">${icon('phone',18)} Contact ${REP.name.split(' ')[0]}</button></div>${o.stage<5?crewCard(o):''}</div>`:''}
+  ${mapHTML(o)}<div class="card"><h3>Progress</h3>${timeline(o)}<p class="note">Prototype clock: demo-order times are simulated relative to the delivery window. Systems named are simulated.</p></div>
+  <div class="row"><button class="btn" style="flex:1" data-a="contact" data-id="${o.id}">${icon('phone',18)} Contact rep</button><a class="btn" style="flex:1" href="sms:?&body=${encodeURIComponent(`${o.id} → ${s.name}: window ${winText(o.win)}, ETA ${fmtTime(o.eta)}${o.stage>=3?', on the truck':''}.`)}">Text crew lead</a></div>`;
+ } else if(tab==='pod'){body=podHTML(o)}
+ else {const t=totals(o.lines);body=`<div class="card"><h3>Order details</h3><table><thead><tr><th>Item</th><th class="r">Qty</th><th class="r">Amount</th></tr></thead><tbody>${o.lines.map(l=>{const it=item(l.sku);return `<tr><td>${esc(it.name)}<div class="xs mute">${it.sku}</div></td><td class="r">${l.qty} ${it.unit}</td><td class="r">${money(it.price*l.qty)}</td></tr>`}).join('')}<tr><td colspan="2" class="r b">Total (incl. est. tax)</td><td class="r b">${money(t.total)}</td></tr></tbody></table></div>
+  <div class="card"><h3>Fulfillment &amp; billing</h3><div class="sm"><div class="row sp" style="padding:5px 0"><span class="mute">Ships from</span><b>${LOCS[o.loc].n}${o.transfer?' + transfer':''}</b></div><div class="row sp" style="padding:5px 0"><span class="mute">Truck / driver</span><b>${o.truck} · ${o.driver}</b></div><div class="row sp" style="padding:5px 0"><span class="mute">Invoice (QuickBooks)</span><b>${o.stage===5?o.inv+' · Net 30':'Draft — issues on delivery'}</b></div><div class="row sp" style="padding:5px 0"><span class="mute">Your rep</span><b>${REP.name}</b></div></div></div>`}
+ return `<div class="wrap" style="max-width:760px"><button class="btn sm2" data-a="nav" data-v="home" style="margin-bottom:12px">← Dashboard</button>${head}${tabs}${body}</div>`;
+}
+function podPhoto(o,s){
+ const ts=fmtDT(o.steps[5]);
+ return `<svg viewBox="0 0 600 400" role="img" aria-label="Sample delivery photograph: stacked lumber bundles and plywood on the driveway at the job site, with date, time, address and GPS stamped on the image. Simulated."><rect width="600" height="400" fill="#9CC5DD"/><rect y="250" width="600" height="150" fill="#8DA36B"/><path d="M0 290H600V400H0z" fill="#C7C9CB"/><path d="M0 285H600" stroke="#A9ACAF" stroke-width="3"/>
+ <g stroke="#B68A52" stroke-width="5" fill="none"><path d="M70 250V120M130 250V120M190 250V120M250 250V120M310 250V120M70 120H310M70 160H310M70 205H310"/><path d="M70 120L190 60L310 120" stroke="#9E7440"/></g><rect x="70" y="205" width="240" height="45" fill="#E8D9B5" opacity=".7"/>
+ <g><rect x="360" y="300" width="190" height="14" fill="#7A5B33"/><rect x="368" y="258" width="174" height="42" rx="3" fill="#D6A867"/><rect x="368" y="214" width="174" height="44" rx="3" fill="#CF9F5C"/><path d="M410 214V300M470 214V300M520 214V300" stroke="#2B3A4A" stroke-width="4"/><rect x="372" y="260" width="60" height="22" fill="#fff" opacity=".9"/><text x="376" y="276" font-size="11" font-weight="800" fill="#0B2A4A">KEYSTONE</text></g>
+ <g><rect x="50" y="318" width="260" height="14" fill="#7A5B33"/><rect x="56" y="290" width="248" height="28" fill="#E3C98F"/><path d="M110 290V318M180 290V318M250 290V318" stroke="#2B3A4A" stroke-width="4"/></g>
+ <rect x="0" y="352" width="600" height="48" fill="#0B2A4A" opacity=".88"/><text x="14" y="373" fill="#fff" font-size="13" font-weight="700">${esc(s.name)} · ${esc(s.addr)}</text><text x="14" y="391" fill="#9fd8e6" font-size="12">${ts} · ${s.gps} · Truck ${o.truck}</text>
+ <rect x="430" y="14" width="156" height="26" rx="5" fill="#E8741C"/><text x="508" y="32" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">SAMPLE PHOTO · SIMULATED</text></svg>`;
+}
+function podHTML(o){
+ const s=siteOf(o.siteId);
+ if(o.stage<5)return `<div class="card" style="text-align:center;padding:28px 16px"><div style="color:var(--cyan)">${icon('box',44)}</div><h3 style="margin-top:10px">Proof of delivery isn't ready yet</h3><p class="mute sm">When the driver completes the stop in the Samsara Driver App, you'll see a photo, GPS location, timestamp and verified quantities here.</p><div class="row" style="justify-content:center;margin-top:12px"><span class="pill p-cyan">${badge(o).replace(/<[^>]+>/g,'')}</span></div></div>`;
+ const rep=o.reports;
+ return `<div class="card"><div class="row sp"><div class="row"><span class="confic" style="width:44px;height:44px;margin:0">${icon('check',24)}</span><div><div class="b" style="font-size:18px">Delivered</div><div class="sm mute">${fmtDT(o.steps[5])}</div></div></div>${badge(o)}</div>
+ <div class="hr"></div><div class="photo">${podPhoto(o,s)}</div>
+ <div class="grid2c"><div><div class="lbl">Delivery address</div><div class="sm b">${esc(s.addr)}, ${esc(s.city)}</div></div><div><div class="lbl">Timestamp</div><div class="sm b">${fmtDT(o.steps[5])}</div></div><div><div class="lbl">GPS at drop</div><div class="sm b">${s.gps}</div></div><div><div class="lbl">Received by</div><div class="sm b">${esc(o.pod.by)}</div></div><div><div class="lbl">Driver / truck</div><div class="sm b">${o.driver} · ${o.truck}</div></div><div><div class="lbl">Window result</div><div class="sm b" style="color:${o.steps[5]<=winEnd(o)?'var(--green)':'var(--orange)'}">${o.steps[5]<=winEnd(o)?'Delivered inside window':'Delivered after window'}</div></div></div></div>
+ <div class="card"><h3>Verified quantities</h3><table><thead><tr><th>Item</th><th class="r">Ordered</th><th class="r">Scanned</th><th class="r">Delivered</th></tr></thead><tbody>${o.lines.map(l=>{const it=item(l.sku),bad=rep.filter(r=>r.sku===l.sku);return `<tr><td>${esc(it.name)}${bad.map(r=>`<div class="xs" style="color:var(--red);font-weight:700">⚠ ${r.qty} ${r.type.toLowerCase()} reported</div>`).join('')}</td><td class="r">${l.qty}</td><td class="r">${l.qty} ✔</td><td class="r">${l.qty} ${bad.length?'<span style="color:var(--red)">*</span>':'✔'}</td></tr>`}).join('')}</tbody></table><p class="note">Scanned = Fishbowl warehouse scan at loading. Delivered = driver confirmation in Samsara. Simulated data.</p></div>
+ ${rep.length?`<div class="card"><h3>Reported issues</h3>${rep.map(r=>`<div class="arow" style="align-items:flex-start"><div style="flex:1;min-width:200px"><div class="b">${r.id} · ${r.qty} × ${esc(item(r.sku).name)} — ${r.type}</div><div class="sm mute">${esc(r.note||'No note')} · reported ${fmtDT(r.at)}</div>${r.status==='open'?`<div class="row" style="margin-top:8px"><button class="btn sm2 navy" data-a="resolve" data-id="${r.id}" data-k="replace">Send replacement</button><button class="btn sm2" data-a="resolve" data-id="${r.id}" data-k="credit">Issue credit</button></div>`:`<div class="pill p-ok" style="margin-top:6px">${esc(r.resolution)}</div>`}</div><span class="pill ${r.status==='open'?'p-bad':'p-ok'}">${r.status==='open'?'Open':'Resolved'}</span></div>`).join('')}</div>`:''}
+ <button class="btn blk" data-a="report" data-id="${o.id}">${icon('warn',18)} Report missing or damaged materials</button>`;
+}
+
+/* ---- alerts & about ---- */
+function viewAlerts(){
+ const n=state.notifs;
+ return `<div class="wrap" style="max-width:760px"><div class="row sp" style="margin-bottom:12px"><h1 style="font-size:24px;color:var(--navy)">Alerts</h1><button class="btn sm2" data-a="readall">Mark all read</button></div><div class="card">${n.length?`<ul class="list">${n.map(x=>`<li class="nitem ${x.read?'':'un'}" data-a="notif" data-id="${x.id}"><span class="dotc ${x.type==='warn'?'warn':x.type==='ok'?'ok':''}"></span><div style="flex:1"><div class="b">${esc(x.title)}</div><div class="sm">${esc(x.body)}</div><div class="xs mute" style="margin-top:2px">${fmtDT(x.at)}</div></div></li>`).join('')}</ul>`:'<p class="mute">No alerts yet.</p>'}</div></div>`;
+}
+function viewAbout(){
+ const SY=[['SF','Salesforce Experience Cloud','Contractor portal & self-service ordering — this entire interface, order creation, saved job sites.'],['SM','Samsara Routing + Driver App','Live route, ETA recalculation, delay detection, truck assignment and photo proof of delivery.'],['FB','Fishbowl Advanced + scanning','Stock at all four locations, pick queue, scan verification and "loaded on truck" confirmation.'],['CE','Celigo','Keeps Salesforce, Fishbowl, Samsara and QuickBooks in sync — one customer master, one SKU list.'],['QB','QuickBooks','Invoice and billing status; credits issued for resolved delivery claims.']];
+ return `<div class="wrap" style="max-width:820px"><h1 style="font-size:24px;color:var(--navy);margin-bottom:12px">About this prototype</h1>
+ <div class="quote">“I don't need a call back. I need to know it's on the truck before I put a crew on site.”<div class="sm" style="margin-top:6px;font-style:normal;font-weight:700">— Jordan Ellis, PM, regional homebuilder · 20 sites in TX/LA · 15–20 orders/week</div></div>
+ <div class="card" style="margin-top:14px"><h3>Vision</h3><p class="sm">A reliable, visible order-to-delivery experience for every contractor by connecting Keystone's data, people and operations across all four locations — <b>88% on-time delivery by 2029</b> on the path to <b>$210M</b>, while keeping the relationships that built Keystone.</p></div>
+ <div class="card"><h3>How it answers Jordan</h3><ul class="list sm"><li><b>Confirmed window at ordering</b><span class="mute">— locked before checkout completes.</span></li><li><b>“On the truck” is the loudest thing on the tracking screen</b><span class="mute">— scan-verified, timestamped.</span></li><li><b>Delays flagged early</b><span class="mute">— with previous/revised ETA and a crew-schedule fix.</span></li><li><b>Works on a phone</b><span class="mute">— large touch targets, mobile-first.</span></li></ul></div>
+ <div class="card"><h3>Display &amp; accessibility</h3><div class="row"><button class="btn" style="flex:1" data-a="pref" data-k="lg" aria-pressed="${!!prefs.lg}">Larger text: ${prefs.lg?'On':'Off'}</button><button class="btn" style="flex:1" data-a="pref" data-k="hc" aria-pressed="${!!prefs.hc}">High contrast: ${prefs.hc?'On':'Off'}</button></div><p class="note">Works with screen readers (VoiceOver, TalkBack), keyboard navigation and phone zoom. Settings are remembered on this device.</p></div>
+ <div class="card"><div class="row sp"><h3 style="margin:0">Proposed technology ecosystem</h3><span class="tag">All simulated</span></div>${SY.map(([a,b,c])=>`<div class="sys"><div class="sysic">${a}</div><div style="flex:1"><div class="b">${b}</div><div class="sm mute">${c}</div></div><span class="pill p-gray">Mock data</span></div>`).join('')}<p class="note">No real APIs are called. Everything runs in your browser and is stored in localStorage.</p></div>
+ <div class="card"><h3>Simulated Celigo sync log</h3><ul class="list sm">${state.log.map(l=>`<li><span class="pill p-cyan" style="min-width:84px;justify-content:center">${l.sys}</span><span style="flex:1">${esc(l.text)}</span><span class="xs mute">${fmtDT(l.at)}</span></li>`).join('')}</ul></div>
+ <p class="note" style="margin-bottom:20px">Presenter tip: tap the small “Demo” button (bottom right) or press Shift + D.</p></div>`;
+}
+const VIEWS={home:viewHome,order:viewOrder,confirm:viewConfirm,track:viewTrack,alerts:viewAlerts,about:viewAbout};
+
+/* ---- demo panel ---- */
+function renderDemo(){
+ const o=focus(),open=state.demoOpen;
+ const hints=['Step 1 → “Advance warehouse fulfillment” (picking)','Step 2 → Advance again (scan verified)','Step 3 → “Confirm materials loaded onto truck”','Step 4 → “Dispatch delivery”','Step 5 → “Simulate delivery delay”','Step 6 → “Complete delivery” (or acknowledge the delay first)','Journey complete → “Reset demonstration” to run again'];
+ const hi=!o?-1:o.stage===0||o.stage===1?'adv':o.stage===2?'load':o.stage===3?'disp':o.stage===4&&!o.delay?'delay':o.stage===4?'done':'reset';
+ const hint=!o?'Place a new order as Jordan (or pick an order below) to begin.':({adv:hints[o.stage],load:hints[2],disp:hints[3],delay:hints[4],done:hints[5],reset:hints[6]})[hi];
+ const active=state.orders.filter(x=>x.stage<5);
+ $('#demo').innerHTML=`${open?`<div class="dpanel" role="region" aria-label="Presenter controls"><div class="row sp"><h4>Presenter controls</h4><span class="tag">Not shown to contractors</span></div>
+ <div class="fld" style="margin:10px 0 0"><label class="xs" for="df">Order under control</label><select id="df" class="sel" data-ch="dfocus" style="min-height:44px"><option value="">— choose —</option>${active.map(x=>`<option value="${x.id}" ${x.id===state.focusId?'selected':''}>${x.id} · ${esc(siteOf(x.siteId).name)} · ${statusOf(x)[0]}</option>`).join('')}${o&&o.stage===5?`<option value="${o.id}" selected>${o.id} (delivered)</option>`:''}</select></div>
+ <div class="hint">${hint}</div>
+ <div class="dgrid"><button class="btn ${hi==='adv'?'next':''}" data-a="d_adv">Advance warehouse fulfillment</button><button class="btn ${hi==='load'?'next':''}" data-a="d_load">Confirm loaded onto truck</button><button class="btn ${hi==='disp'?'next':''}" data-a="d_disp">Dispatch delivery</button><button class="btn ${hi==='delay'?'next':''}" data-a="d_delay">Simulate delivery delay</button><button class="btn ${hi==='done'?'next':''}" data-a="d_done">Complete delivery</button><button class="btn" data-a="d_reset" style="border-color:var(--red);color:var(--red)">Reset demonstration</button></div>
+ ${o?`<button class="btn sm2 blk" style="margin-top:8px" data-a="open" data-id="${o.id}">View this order as Jordan</button>`:''}</div>`:''}
+ <button class="demotog ${open?'on':''}" data-a="demotog" aria-expanded="${!!open}" aria-label="${open?'Hide presenter controls':'Show presenter controls'}">${open?'Hide demo':'Demo'}</button>`;
+}
+
+/* ===================== render ===================== */
+function focusSig(el){if(!el||el===document.body||$('#modal').contains(el))return null;if(!(['#main','#nav','#top','#demo'].some(s=>$(s).contains(el))))return null;if(el.id)return {id:el.id};const d=el.dataset||{};const ks=Object.keys(d);if(!ks.length)return null;return {sel:ks.map(k=>`[data-${k.replace(/[A-Z]/g,m=>'-'+m.toLowerCase())}="${String(d[k]).replace(/"/g,'\\"')}"]`).join('')}}
+function render(keep){const y=window.scrollY,sg=keep?focusSig(document.activeElement):null;$('#main').innerHTML=(VIEWS[state.view]||viewHome)();renderChrome();document.title='Keystone — '+(TITLES[state.view]||'Portal');if(state.view==='track'&&state.trackTab==='live'){mapInfoSet={};updateMap()}window.scrollTo(0,keep?y:0);
+ if(keep&&sg){try{const t=sg.id?document.getElementById(sg.id):document.querySelector(sg.sel);if(t)t.focus({preventScroll:true})}catch(e){}}
+ else if(!keep&&!$('#modal').classList.contains('open'))$('#main').focus({preventScroll:true})}
+const rr=()=>{save();render(true)};
+
+/* ===================== actions ===================== */
+const A={
+ nav(d){state.view=d.v;if(d.v==='track'&&!state.trackId){const o=focus()||state.orders.find(x=>x.stage<5)||state.orders[0];state.trackId=o&&o.id}save();render()},
+ open(d){state.trackId=d.id;state.view='track';state.trackTab=d.tab||(orderBy(d.id).stage===5?'pod':'live');if(!state.focusId)state.focusId=d.id;save();render()},
+ ftab(d){state.filter.tab=d.k;rr()},
+ ffilter(){state.filter={site:'all',tab:'all'};rr()},
+ cat(d){state.draft.cat=d.c;rr()},
+ qty(d){const it=item(d.sku),cur=state.draft.cart[d.sku]||0;setQty(it,cur+(+d.d)*it.step);rr()},
+ next(){const dr=state.draft;if(dr.step===1){validateWin()}dr.step=Math.min(3,dr.step+1);rr();window.scrollTo(0,0)},
+ back(){state.draft.step=Math.max(1,state.draft.step-1);rr();window.scrollTo(0,0)},
+ win(d){state.draft.win={date:d.d,s:+d.s,e:+d.e};rr()},
+ reorder(d){const t=[...TEMPLATES.map(t=>({siteId:t.siteId,lines:t.lines})),...state.orders.slice(0,1).map(o=>({siteId:o.siteId,lines:Object.fromEntries(o.lines.map(l=>[l.sku,l.qty]))}))][+d.i];
+  state.draft={cart:{...t.lines},siteId:t.siteId,win:null,step:1,q:'',cat:'All'};Object.keys(t.lines).forEach(k=>{const it=item(k);const mx=netStock(it);if(state.draft.cart[k]>mx)state.draft.cart[k]=mx});state.view='order';save();render();toast('Items loaded — review quantities, then choose a window')},
+ place(){
+  const dr=state.draft,st=siteOf(dr.siteId),lines=cartLines();if(!lines.length||!dr.win)return;
+  const tr=needsTransfer(lines,st.loc),id='KS-'+(state.seq++),now=Date.now();
+  const o=mk(id,st.id,Object.fromEntries(lines.map(l=>[l.sku,l.qty])),st.loc,dr.win,0,[now,null,null,null,null,null],{transfer:tr});
+  o.eta=Math.round((winStart(o)+winEnd(o))/2);allocate(lines,st.loc);
+  state.orders.unshift(o);state.focusId=id;state.trackId=id;state.trackTab='live';state.lastConfirm=id;
+  notify(o,'ok',`${id} confirmed`,`Window locked: ${dayName(o.win.date)} ${winText(o.win)} · ships from ${LOCS[o.loc].n}.`,now);
+  logEv('Salesforce',`Order ${id} created from portal`,now);logEv('Celigo',`${id} → Fishbowl sales order; stock decremented`,now+1000);logEv('Samsara',`Window ${winText(o.win)} reserved on ${o.truck} route`,now+2000);
+  state.draft={cart:{},siteId:dr.siteId,win:null,step:1,q:'',cat:'All'};state.view='confirm';save();render()},
+ ttab(d){state.trackTab=d.k;rr()},
+ ack(d){const o=orderBy(d.id);o.delay.ack=true;o.delay.ackAt=Date.now();logEv('Salesforce',`${o.id} delay acknowledged by Jordan Ellis`,o.delay.at+2*MIN);rr();toast('New ETA acknowledged. Now adjust your crew below.')},
+ crew(d){const o=orderBy(state.trackId);o.crew.plan={opt:d.k,text:d.t,at:Date.now()};if(!o.delay.ack)o.delay.ack=true;logEv('Salesforce',`${o.id} crew plan saved: ${d.t}`,o.delay.at+3*MIN);rr();toast('Crew plan saved')},
+ contact(d){openModal(`<h3>Contact your Keystone rep</h3><div class="row" style="margin-bottom:12px"><div class="avatar" style="background:var(--navy)">MR</div><div><div class="b">${REP.name}</div><div class="sm mute">${REP.title} · ${REP.phone}</div></div></div>
+ <div class="row" style="margin-bottom:12px"><a class="btn navy" style="flex:1" href="tel:+19365550142">${icon('phone',18)} Call</a><a class="btn" style="flex:1" href="sms:+19365550142">Text</a></div>
+ <div class="fld"><label for="msg">Message about ${d.id} — pick a quick reply or type your own</label><div class="chips" style="margin-top:0">${['Please confirm the new ETA with the driver','Can you split the load so the first part arrives sooner?','Hold the truck — crew starts later'].map(t=>`<button class="chipbtn" data-a="qm" data-t="${esc(t)}">${t}</button>`).join('')}</div></div>
+ <div class="fld"><textarea class="inp" id="msg" placeholder="Type a message…"></textarea></div><div class="row"><button class="btn" data-a="closeModal">Cancel</button><button class="btn pri" style="flex:1" data-a="sendmsg" data-id="${d.id}">Send message</button></div><p class="note">Simulated — no message is actually sent.</p>`)},
+ qm(d){$('#msg').value=d.t},
+ sendmsg(d){const o=orderBy(d.id),t=$('#msg').value.trim();if(!t){toast('Type or choose a message first');return}logEv('Salesforce',`Message to ${REP.name} on ${o.id}: “${t.slice(0,48)}”`);closeModal();rr();toast(`Sent to ${REP.name.split(' ')[0]} (simulated)`)},
+ report(d){const o=orderBy(d.id);openModal(`<h3>Report a problem</h3><div class="fld"><label for="rsku">Which item?</label><select id="rsku" class="sel">${o.lines.map(l=>`<option value="${l.sku}">${esc(item(l.sku).name)} (${l.qty} ${item(l.sku).unit})</option>`).join('')}</select></div>
+ <div class="fld"><label>What happened?</label><div class="seg" id="rtype" role="group" aria-label="Type of problem"><button class="on" aria-pressed="true" data-a="rtype" data-t="Missing">Missing</button><button aria-pressed="false" data-a="rtype" data-t="Damaged">Damaged</button></div></div>
+ <div class="fld"><label for="rq">Quantity affected</label><input id="rq" class="inp" type="number" min="1" value="1"></div><div class="fld"><label for="rn">Note (optional)</label><textarea id="rn" class="inp" placeholder="e.g. Pallet corner crushed"></textarea></div><p class="note">A photo upload would attach here in the live version (simulated).</p>
+ <div class="row" style="margin-top:10px"><button class="btn" data-a="closeModal">Cancel</button><button class="btn pri" style="flex:1" data-a="subreport" data-id="${o.id}">Submit report</button></div>`)},
+ rtype(d,el){document.querySelectorAll('#rtype button').forEach(b=>{b.classList.remove('on');b.setAttribute('aria-pressed','false')});el.classList.add('on');el.setAttribute('aria-pressed','true')},
+ subreport(d){const o=orderBy(d.id),sku=$('#rsku').value,type=document.querySelector('#rtype .on').dataset.t,q=Math.max(1,+$('#rq').value||1),line=o.lines.find(l=>l.sku===sku);
+  const r={id:'CLM-'+(state.cseq++),sku,type,qty:Math.min(q,line.qty),note:$('#rn').value.trim(),at:Date.now(),status:'open'};o.reports.push(r);
+  notify(o,'warn','Report received: '+r.id,`${r.qty} × ${item(sku).name} reported ${type.toLowerCase()}. ${REP.name.split(' ')[0]} will confirm replacement or credit.`);logEv('Salesforce',`Claim ${r.id} opened on ${o.id}`);closeModal();rr();toast('Report submitted — choose replacement or credit below')},
+ resolve(d){let rep,o;state.orders.forEach(x=>x.reports.forEach(r=>{if(r.id===d.id){rep=r;o=x}}));rep.status='resolved';rep.resolution=d.k==='replace'?'Replacement scheduled for next available window':'Credit issued — applied in QuickBooks';
+  logEv(d.k==='replace'?'Fishbowl':'QuickBooks',d.k==='replace'?`Replacement pick created for ${rep.id}`:`Credit memo for ${rep.id}`);notify(o,'ok','Issue resolved: '+rep.id,rep.resolution);rr();toast(rep.resolution)},
+ mapinfo(d){const o=orderBy(state.trackId);setInfo(o,d.w,null,true)},
+ zoom(d){const cx=mapV.x+mapV.w/2,cy=mapV.y+mapV.h/2;if(d.z==='reset')mapV={x:0,y:0,w:600,h:360};else{const f=d.z==='in'?.7:1/.7;let w=Math.min(600,Math.max(200,mapV.w*f)),h=w*.6;mapV={x:Math.max(0,Math.min(600-w,cx-w/2)),y:Math.max(0,Math.min(360-h,cy-h/2)),w,h}}
+  const sv=$('#mapsvg');sv.setAttribute('viewBox',`${mapV.x} ${mapV.y} ${mapV.w} ${mapV.h}`);sv.classList.toggle('zoomed',mapV.w<600)},
+ notif(d){const n=state.notifs.find(x=>x.id==+d.id);n.read=true;state.trackId=n.orderId;state.trackTab=orderBy(n.orderId).stage===5?'pod':'live';state.view='track';save();render()},
+ readall(){state.notifs.forEach(n=>n.read=true);rr()},
+ demotog(){state.demoOpen=!state.demoOpen;save();renderDemo()},
+ closeModal(){closeModal()},
+ closeBg(d,el,e){if(e.target===el)closeModal()},
+ d_adv(){const o=need();if(!o)return;if(o.stage>=2){toast('Warehouse work is done — next: confirm loaded onto truck');return}setStep(o,o.stage+1);rr();toast(o.stage===1?'Warehouse picking started (Fishbowl)':'Scan verified — every line matched the pick list')},
+ d_load(){const o=need();if(!o)return;if(o.stage<2){toast('Advance warehouse fulfillment to “scan verified” first');return}if(o.stage>=3){toast('Already loaded onto the truck');return}setStep(o,3);rr();toast('Loaded on truck — Jordan gets an alert')},
+ d_disp(){const o=need();if(!o)return;if(o.stage<3){toast('Confirm materials are loaded first');return}if(o.stage>=4){toast('Already dispatched');return}setStep(o,4);rr();toast('Out for delivery — live ETA active')},
+ d_delay(){const o=need();if(!o)return;if(o.stage!==4){toast(o.stage<4?'Dispatch the delivery first':'Delivery is already complete');return}if(o.delay){toast('A delay was already simulated for this order');return}doDelay(o);state.trackTab='live';rr();toast('Traffic delay simulated — Jordan is alerted')},
+ d_done(){const o=need();if(!o)return;if(o.stage<4){toast('Dispatch the delivery first');return}if(o.stage===5){toast('Already delivered');return}setStep(o,5);rr();toast('Delivered — proof of delivery generated')},
+ d_reset(){if(!confirm('Reset the demonstration? This removes new orders and restores the starting data.'))return;const open=state.demoOpen;try{localStorage.removeItem(KEY)}catch(e){}state=seed();state.demoOpen=open;mapV={x:0,y:0,w:600,h:360};save();render();toast('Demonstration reset')}
+};
+A.pref=function(d){prefs[d.k]=!prefs[d.k];try{localStorage.setItem(PK,JSON.stringify(prefs))}catch(e){}applyPrefs();render(true);announce((d.k==='lg'?'Larger text ':'High contrast ')+(prefs[d.k]?'on':'off'))};
+function need(){const o=focus();if(!o){toast('Place an order (or choose one in the panel) first');return null}return o}
+function setQty(it,v){const mx=netStock(it);v=Math.max(0,Math.min(mx,Math.round(v)));if(v===0)delete state.draft.cart[it.sku];else state.draft.cart[it.sku]=v;validateWin()}
+const C={
+ fsite(v){state.filter.site=v;rr()},
+ osite(v){state.draft.siteId=v||null;validateWin();rr()},
+ qtyin(v,el){const it=item(el.dataset.sku);setQty(it,+v||0);rr()},
+ dfocus(v){state.focusId=v||null;if(v)state.trackId=v;save();renderDemo()}
+};
+const I={q(v){state.draft.q=v;const el=$('#items');if(el)el.innerHTML=itemsHTML();save()}};
+
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const f=A[t.dataset.a];if(f){e.preventDefault();f(t.dataset,t,e)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();if(e.key==='D'&&e.shiftKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){A.demotog()}
+ if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-a]:not(button):not(a):not(select):not(input)')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+document.addEventListener('change',e=>{const t=e.target.closest('[data-ch]');if(t&&C[t.dataset.ch])C[t.dataset.ch](t.value,t)});
+document.addEventListener('input',e=>{const t=e.target.closest('[data-in]');if(t&&I[t.dataset.in])I[t.dataset.in](t.value,t)});
+/* map dragging (only when zoomed) */
+let drag=null;
+document.addEventListener('pointerdown',e=>{const sv=e.target.closest&&e.target.closest('#mapsvg');if(sv&&mapV.w<600){drag={x:e.clientX,y:e.clientY,vx:mapV.x,vy:mapV.y,sv}}});
+document.addEventListener('pointermove',e=>{if(!drag)return;const k=mapV.w/drag.sv.getBoundingClientRect().width;mapV.x=Math.max(0,Math.min(600-mapV.w,drag.vx-(e.clientX-drag.x)*k));mapV.y=Math.max(0,Math.min(360-mapV.h,drag.vy-(e.clientY-drag.y)*k));drag.sv.setAttribute('viewBox',`${mapV.x} ${mapV.y} ${mapV.w} ${mapV.h}`)});
+document.addEventListener('pointerup',()=>{drag=null});
+/* the truck creeps along the route while out for delivery */
+setInterval(()=>{let ch=false;state.orders.forEach(o=>{if(o.stage===4&&o.progress<90){o.progress=Math.min(90,o.progress+(o.delay?1:2));ch=true}});if(ch){save();if(state.view==='track'&&state.trackTab==='live')updateMap()}},2500);
+window.addEventListener('storage',e=>{if(e.key===KEY){state=load();render(true)}});
+
+applyPrefs();
+state=load();
+if(state.view==='confirm'&&!orderBy(state.lastConfirm))state.view='home';
+render();
+</script>
+</body>
+</html>
